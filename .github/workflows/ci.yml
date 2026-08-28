@@ -13,6 +13,10 @@ concurrency:
 jobs:
   build-check-test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 22
+          node-version: ${{ matrix.node-version }}
           cache: npm
 
       - name: Install system dependencies
@@ -38,5 +42,8 @@ jobs:
       - name: Check
         run: npm run check
 
+      # pi-session-backend-sqlite-node uses the node:sqlite builtin, which requires Node >=22,
+      # so the full test suite (including that package) only runs on the newest supported Node.
       - name: Test
+        if: matrix.node-version == 22
         run: npm test
