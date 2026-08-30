@@ -26,8 +26,8 @@
 	],
 	"scripts": {
 		"clean": "shx rm -rf dist",
-		"generate-telemetry-docs": "node scripts/generate-telemetry-docs.ts",
-		"check:telemetry-docs": "node scripts/generate-telemetry-docs.ts --check",
+		"generate-telemetry-docs": "tsx scripts/generate-telemetry-docs.ts",
+		"check:telemetry-docs": "tsx scripts/generate-telemetry-docs.ts --check",
 		"build": "tsgo -p tsconfig.build.json",
 		"test": "vitest --run",
 		"test:harness": "vitest --run --config vitest.harness.config.ts",
@@ -57,7 +57,7 @@
 		"directory": "packages/agent"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=20.18.1"
 	},
 	"devDependencies": {
 		"@types/node": "22.19.19",

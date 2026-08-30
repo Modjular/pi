@@ -44,7 +44,7 @@
 		"directory": "packages/server"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=20.18.1"
 	},
 	"dependencies": {
 		"@earendil-works/pi-ai": "^0.84.3",
