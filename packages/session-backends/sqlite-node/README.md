@@ -4,7 +4,7 @@ Node sqlite session backend for `@earendil-works/pi-agent-core` sessions. Provid
 `node:sqlite` adapter (`SqliteDatabase` implementation), SQLite session repository,
 migrations, materialized views, and optional FTS search.
 
-Requires Node >=22.19.0. The rest of the monorepo supports Node >=20.12.0, but this
+Requires Node >=22.19.0. The rest of the monorepo supports Node >=20.18.1, but this
 package's `node:sqlite` import is a Node builtin that doesn't exist before Node 22.
 
 ```ts

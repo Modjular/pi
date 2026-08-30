@@ -23,6 +23,10 @@ const allowedExternalPackages = new Set([
 	"utf-8-validate",
 	// Optional debug output coloring.
 	"supports-color",
+	// undici's optional SQLite cache store lazily requires this Node 22+ builtin.
+	// `isBuiltin` reflects the Node version running this build script, not the
+	// target runtime, so it misses "node:sqlite" when building on Node 20.
+	"node:sqlite",
 ]);
 
 const lazyJitiPlugin = {

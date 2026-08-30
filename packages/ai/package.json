@@ -89,7 +89,7 @@
 		"directory": "packages/ai"
 	},
 	"engines": {
-		"node": ">=20.12.0"
+		"node": ">=20.18.1"
 	},
 	"devDependencies": {
 		"@types/node": "22.19.19",
